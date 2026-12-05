@@ -1,0 +1,46 @@
+{
+  "name": "Rodent Drive",
+  "manufacturer": "GreasyCratez",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "GasR",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Rodent Drive",
+  "knobs": [
+    {
+      "parameter": 1,
+      "label": "Dist"
+    },
+    {
+      "parameter": 2,
+      "label": "Filter"
+    },
+    {
+      "parameter": 0,
+      "label": "Volume"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 3,
+      "label": "Mix"
+    },
+    {
+      "parameter": 6,
+      "label": "Tight"
+    },
+    {
+      "parameter": 4,
+      "label": "Clip"
+    }
+  ],
+  "file32": "VST/rodent-drive-arm32.so",
+  "file64": "VST/rodent-drive-arm64.so",
+  "description": "Rodent Drive: a RAT-style op-amp distortion pedal with swappable diodes and op-amps, Mix, Tight, Sub Blend, Gate and Battery sag.",
+  "author": "GreasyCratez",
+  "url": "",
+  "license": "MIT"
+}

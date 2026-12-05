@@ -1,0 +1,47 @@
+{
+  "kit": { "theme": "mpc-red", "accent": "ffe2262b" },
+  "knobImage": "knob_rodent.png",
+  "knobFrames": 127,
+  "qlinkGroups": "rows",
+  "pages": [
+    {
+      "name": "PEDAL",
+      "background": "pedal_bg.png",
+      "controls": [
+        { "param": "Distortion", "widget": "knob" },
+        { "param": "Filter",     "widget": "knob" },
+        { "param": "Volume",     "widget": "knob", "polarity": "unipolar" },
+        { "param": "Mix",        "widget": "fader" },
+
+        "empty", "empty", "empty", "empty",
+        "empty", "empty", "empty", "empty",
+
+        "empty", "empty", "empty",
+        { "param": "Stomp",      "widget": "switch" }
+      ]
+    },
+    {
+      "name": "GUTS",
+      "background": "guts_bg.png",
+      "controls": [
+        { "param": "Tight",      "widget": "knob" },
+        { "param": "Sub Blend",  "widget": "fader" },
+        { "param": "Gate",       "widget": "knob" },
+        { "param": "Battery",    "widget": "knob" },
+
+        "empty", "empty", "empty", "empty",
+        "empty", "empty", "empty", "empty",
+
+        { "param": "Clip",       "widget": "switch" },
+        { "param": "Op-Amp",     "widget": "switch" },
+        "empty", "empty"
+      ]
+    }
+  ],
+  "style": {
+    "background": "ff131314",
+    "accent": "ffe2262b",
+    "text": "ffffffff",
+    "muted": "ff9a9a9a"
+  }
+}
