@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Rodent Drive: build and check everything with Akai's MPC Plugin SDK.
 
-    python tools/build_all.py          native + arm32 + arm64, validation, host_sim, zip in dist/
-    python tools/build_all.py art      redraw the skin artwork (assets/, docs/skin-preview/) first
+    python tools/build_all.py          native build, skin + previews, native + arm32 + arm64, validation, host_sim, zip
 
 The project lives in <sdk>/plugins/Rodent Drive; set MPC_SDK=/path/to/mpc-plugin-builder-sdk to build it from anywhere
-else. Works on Windows, macOS and Linux. The artwork is checked in (assets/), so `art` is only needed after changing
-tools/make_art.py; it needs Pillow, numpy and the fonts listed in that file.
+else. Works on Windows, macOS and Linux. Run it with a Python that has Pillow: the skin is drawn from code by
+tools/make_skin.py into skins/ (generated, git-ignored), with offline renders in docs/skin-preview/.
 """
 import os
 import shutil
@@ -30,10 +29,13 @@ def step(title, cmd, cwd=None):
 def main():
     if not os.path.isfile(os.path.join(SDK, "tools", "build.py")):
         sys.exit("No MPC Plugin SDK at %s: put this folder in <sdk>/plugins/ or set MPC_SDK." % SDK)
-    if len(sys.argv) > 1 and sys.argv[1] == "art":
-        step("artwork: knob strip, PEDAL and GUTS backgrounds, previews",
-             [sys.executable, os.path.join(HERE, "make_art.py"), "--preview"])
-    step("native + arm32 + arm64, validate", [sys.executable, os.path.join(SDK, "tools", "build.py"), PROJ])
+    build = [sys.executable, os.path.join(SDK, "tools", "build.py"), PROJ]
+    shutil.rmtree(os.path.join(PROJ, "skins"), ignore_errors=True)
+    step("native build (parameter list for the skin)", build + ["--target", "native"])
+    step("skin: pedal face + GUTS board, previews",
+         [sys.executable, os.path.join(HERE, "make_skin.py"), os.path.join(PROJ, "build", "params.json"),
+          os.path.join(PROJ, "skins"), "--preview", os.path.join(PROJ, "docs", "skin-preview")])
+    step("native + arm32 + arm64, validate", build)
     ext = ".dll" if os.name == "nt" else (".dylib" if sys.platform == "darwin" else ".so")
     host = os.path.join(SDK, ".sdk-tools", "host_sim" + (".exe" if os.name == "nt" else ""))
     step("host_sim (the MPC host's load sequence and quirks)",

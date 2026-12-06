@@ -497,11 +497,15 @@ private:
         info.name           = "Rodent Drive";
         info.vendor         = "GreasyCratez";   // must match plugin.json "manufacturer"
         info.uniqueId       = MPC_FOURCC(kUid[0], kUid[1], kUid[2], kUid[3]);   // must match plugin.json "uid"
-        info.version        = 1000;
+        info.version        = 1100;
         info.isInstrument   = false;
         info.numInputs      = 2;
         info.numOutputs     = 2;
-        info.latencySamples = kLatency;
+        // 1.0.1: report NO latency. 1.0.0 reported the oversampler's 19 samples and the MPC
+        // crashed when the plugin was removed from a channel (2026-12-05, Key 61). It was the only
+        // difference from the family's effects, which all report 0 and unload cleanly. 19 samples
+        // is 0.43 ms, and the dry path is still delayed internally, so Mix stays phase-aligned.
+        info.latencySamples = 0;
         info.tailSamples    = 1;
         return info;
     }

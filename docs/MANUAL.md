@@ -1,7 +1,7 @@
 # Rodent Drive: manual
 
 Rodent Drive is a RAT-style op-amp distortion effect for Akai MPC standalone hardware, by GreasyCratez.
-This manual is for version 1.0.0.
+This manual is for version 1.1.0.
 
 Not affiliated with or endorsed by the makers of the original hardware.
 
@@ -71,7 +71,13 @@ The distortion stages (2 to 4) run at two times the sample rate.
 
 ![PEDAL page](skin-preview/Rodent%20Drive%20-%20PEDAL.png)
 
-The PEDAL page is the face of the pedal. The top row holds Distortion, Filter, Volume and Mix. Stomp is at the bottom right.
+Rodent Drive has one screen with two halves. The left half is the face of the pedal, drawn upright as it sits on the
+floor. The right half is the circuit board inside the pedal (section 4). The **PEDAL** function key puts the Q-Links on
+the face; the **GUTS** function key puts them on the board.
+
+The three classic knobs are across the top: Distortion, Filter and Volume. The GreasyCratez mods are the smaller knobs
+under them: Tight, Mix and Sub Blend. The footswitch (Stomp) and its LED are at the bottom. The LED is red when the
+effect is on.
 
 | Control | Range | Default | Function |
 |---|---|---|---|
@@ -79,23 +85,24 @@ The PEDAL page is the face of the pedal. The top row holds Distortion, Filter, V
 | Filter | 0 to 100 % | 35 % | Sets the low-pass cutoff frequency. Clockwise makes the sound darker. 0 % = about 32 kHz, 20 % = about 8.8 kHz, 35 % = about 3.5 kHz, 50 % = about 1.8 kHz, 100 % = about 475 Hz. |
 | Volume | -36 to +12 dB | 0 dB | Sets the output level. |
 | Stomp | On / Off | On | Turns the effect on and off. Off is bypass. A short crossfade prevents clicks. |
+| Tight | 20 to 800 Hz | 20 Hz | Sets the cutoff of a high-pass filter before the distortion. 20 Hz is almost off. Increase Tight to keep kicks and bass clean of low-frequency distortion. |
+| Sub Blend | 0 to 100 % | 0 % | Replaces the distorted signal below about 120 Hz with the clean signal. At 100 %, the low end below 120 Hz is clean and the signal above it is distorted. |
 | Mix | 0 to 100 % | 100 % | Sets the dry/wet balance. 100 % is the distorted signal only. Lower values add the clean signal (parallel distortion). The clean signal is delayed to align with the distorted signal, so the mix has no comb filtering. |
 
 ## 4. GUTS page
 
 ![GUTS page](skin-preview/Rodent%20Drive%20-%20GUTS.png)
 
-The GUTS page shows the circuit board inside the pedal. The top row holds Tight, Sub Blend, Gate and Battery.
-The bottom row holds Clip and Op-Amp.
+The GUTS half of the screen is the circuit board inside the pedal, with the parts you can swap.
 
-The Clip and Op-Amp buttons show the sound of each part. The spare parts on the tape strip above each switch show the
-part name. Each part is directly above its button. The table at the bottom right of the board gives the part name and
-the sound for each button.
+- **D1 D2 CLIP** (left): the diode socket. Touch a card to fit that diode pair: Si, LED, Ge or LIFT (no diodes).
+- **U1 OP-AMP** (middle): the chip socket. Touch a card to fit that chip: LM308, OP07 or TL071.
+- **GATE** and **BATTERY** (right): two trimmers, with the 9 V battery under them.
+
+Each card shows the part and its sound. The fitted part is red.
 
 | Control | Range | Default | Function |
 |---|---|---|---|
-| Tight | 20 to 800 Hz | 20 Hz | Sets the cutoff of a high-pass filter before the distortion. 20 Hz is almost off. Increase Tight to keep kicks and bass clean of low-frequency distortion. |
-| Sub Blend | 0 to 100 % | 0 % | Replaces the distorted signal below about 120 Hz with the clean signal. At 100 %, the low end below 120 Hz is clean and the signal above it is distorted. |
 | Gate | Off, -79 to -20 dB | Off | Sets the threshold of a noise gate. When the input level falls below the threshold, the gate mutes the distorted signal. The gate has 6 dB of hysteresis. |
 | Battery | 0 to 100 % | 100 % | Sets the battery charge. 100 % is a new 9 V battery. Lower values decrease the headroom, make the supply voltage drop on loud signals (sag) and add a small dead zone. The dead zone makes quiet decays break up. |
 | Op-Amp | gritty / smooth / glassy | gritty | Selects the op-amp type: LM308, OP07 or TL071. See section 6. |
@@ -170,20 +177,22 @@ level and the knee.
 
 ## 8. Q-Links
 
-The Q-Links work in horizontal rows of four (Bank Direction: RowTopDown). Touch a control to select its row. The four
-Q-Link knobs then turn the controls of that row, left to right. A Q-Link on Clip or Op-Amp steps through the choices.
-A Q-Link on Stomp turns the effect on and off.
+The Q-Links work in vertical columns (Bank Direction: Column), one column per strip of the panel. Touch a control to
+select its column. The four Q-Link knobs then turn that column's controls, top to bottom. A Q-Link on Clip or Op-Amp
+steps through the choices. A Q-Link on Stomp turns the effect on and off.
 
-| Page | Top row (Q-Links 13 to 16) | Bottom row (Q-Links 1 to 4) |
+| Tab | Left column | Middle column | Right column |
+|---|---|---|---|
+| PEDAL | Distortion, Tight | Filter, Mix, Stomp | Volume, Sub Blend |
+| GUTS | Clip | Op-Amp | Gate, Battery |
+
+Program mode (the plugin screen is not open), in columns of four, top to bottom:
+
+| Column | Q-Links | Controls |
 |---|---|---|
-| PEDAL | Distortion, Filter, Volume, Mix | -, -, -, Stomp |
-| GUTS | Tight, Sub Blend, Gate, Battery | Clip, Op-Amp, -, - |
-
-Program mode (the plugin screen is not open):
-
-| Q-Link | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Control | Volume | Distortion | Filter | Mix | Clip | Op-Amp | Tight | Sub Blend | Gate | Battery | Stomp |
+| 1 | 13, 9, 5, 1 | Distortion, Tight, Clip, Gate |
+| 2 | 14, 10, 6, 2 | Filter, Mix, Op-Amp, Battery |
+| 3 | 15, 11, 7 | Volume, Sub Blend, Stomp |
 
 ## 9. MPC Sample (Knob FX)
 
@@ -266,7 +275,9 @@ The low end stays clean and in tune. The distortion makes the 808 audible on sma
   4.7 uF, a 100 kohm Distortion pot with 100 pF across it, and 1.5 kohm plus a 100 kohm Filter pot into 3.3 nF.
   The op-amp gain-bandwidth and slew-rate values are approximations. They are not datasheet values.
 - **Oversampling and latency.** The distortion runs at two times the sample rate, with a 39-tap half-band filter.
-  This adds 19 samples of latency (0.43 ms at 44.1 kHz). The plugin reports the latency to the MPC.
+  This adds 19 samples of latency (0.43 ms at 44.1 kHz), too short to hear. Since 1.0.1 the plugin does not report
+  it to the MPC (reporting it was linked to a crash when the plugin was removed from a channel); the clean signal
+  inside the plugin is still delayed to match, so Mix and Sub Blend stay in phase.
   The clean signal is delayed by the same time.
 - **Not modelled.** The input and output buffers, pot noise, and the battery voltage with no signal.
 - **CPU.** In the SDK host simulator on a desktop PC, one instance uses about 0.8 % of a 128-sample block.

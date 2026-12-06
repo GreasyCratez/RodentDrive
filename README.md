@@ -55,25 +55,19 @@ On the MPC Sample, these six controls are the full interface:
 
 ## Pages and Q-Links
 
-The Q-Links work in horizontal rows of four (Bank Direction: RowTopDown). Touch a control to select its row.
-The four Q-Link knobs then turn the controls of that row, left to right.
+One screen, in the GreasyCratez pedal format: the pedal on the left, upright as it sits on the floor, and the board
+inside it on the right. The **PEDAL** and **GUTS** function keys show the same screen; each puts the Q-Links on one side.
 
-**PEDAL** (the face of the pedal)
+The Q-Links work in vertical columns (Bank Direction: Column), one column per strip of the panel. Touch a control to
+select its column. The four Q-Link knobs then turn that column's controls, top to bottom.
 
-| Row | Q-Links | Left | 2 | 3 | Right |
-|---|---|---|---|---|---|
-| Top | 13 to 16 | Distortion | Filter | Volume | Mix |
-| Bottom | 1 to 4 | - | - | - | Stomp |
+| Tab | Left column | Middle column | Right column |
+|---|---|---|---|
+| PEDAL | Distortion, Tight | Filter, Mix, Stomp | Volume, Sub Blend |
+| GUTS | Clip | Op-Amp | Gate, Battery |
 
-**GUTS** (the circuit board inside the pedal)
-
-| Row | Q-Links | Left | 2 | 3 | Right |
-|---|---|---|---|---|---|
-| Top | 13 to 16 | Tight | Sub Blend | Gate | Battery |
-| Bottom | 1 to 4 | Clip | Op-Amp | - | - |
-
-**Program mode** (the plugin screen is not open): Q-Links 1 to 11 are Volume, Distortion, Filter, Mix, Clip,
-Op-Amp, Tight, Sub Blend, Gate, Battery and Stomp.
+**Program mode** (the plugin screen is not open), by column, top to bottom: Distortion, Tight, Clip, Gate (Q-Links 13, 9,
+5, 1) / Filter, Mix, Op-Amp, Battery (14, 10, 6, 2) / Volume, Sub Blend, Stomp (15, 11, 7).
 
 | PEDAL | GUTS |
 |---|---|
@@ -104,11 +98,18 @@ The release steps are in [docs/RELEASING.md](docs/RELEASING.md).
 
 MIT ([LICENSE](LICENSE)). The code is original and uses no third-party DSP code.
 
-The marker lettering on the GUTS page is Sedgwick Ave and Sedgwick Ave Display, by the Sedgwick Ave Project Authors,
-under the SIL Open Font License 1.1 ([tools/fonts/OFL.txt](tools/fonts/OFL.txt)).
+The skin's lettering is Barlow Semi Condensed, by the Barlow Project Authors ([tools/fonts/OFL-Barlow.txt](tools/fonts/OFL-Barlow.txt)),
+and the marker lettering Sedgwick Ave, by the Sedgwick Ave Project Authors ([tools/fonts/OFL.txt](tools/fonts/OFL.txt)),
+both under the SIL Open Font License 1.1. The skin is drawn from code by `tools/make_skin.py`.
 
 "RAT" is a trademark of its owner.
 
 ## Changes
 
+- **1.1.0** New skin in the GreasyCratez pedal format: the pedal drawn upright (DISTORTION, FILTER, VOLUME across the
+  top, the TIGHT / MIX / SUB BLEND mods under them, the footswitch at the bottom) beside the board inside it (diode
+  socket, chip socket, GATE and BATTERY trimmers). Q-Links in vertical columns. Parameters, programs and saved
+  projects are unchanged. Includes the 1.0.1 fix.
+- **1.0.1** Possible fix for an MPC crash when Rodent Drive was removed from a channel: the plugin no longer reports
+  its 19-sample (0.43 ms) oversampling latency to the MPC. The sound is unchanged. Not yet confirmed on the MPC.
 - **1.0.0** First release.
