@@ -258,8 +258,9 @@ class RodentDrive : public mpc::Plugin
 public:
     RodentDrive() : mpc::Plugin(makeInfo())
     {
+        // level-matched, 2026-12-06: the clipper is level-matched to a fixed height, so a quiet input comes out far hotter than bypass; default Volume -7.5 dB.
         // id, screen name, range, default, unit
-        addParam(mpc::floatParam ("volume",     "Volume",     -36.0f, 12.0f,  0.0f,  "dB", 1));
+        addParam(mpc::floatParam ("volume",     "Volume",     -36.0f, 12.0f, -7.5f,  "dB", 1));
         addParam(mpc::floatParam ("distortion", "Distortion",   0.0f, 100.0f, 50.0f, "%",  0));
         addParam(mpc::floatParam ("filter",     "Filter",       0.0f, 100.0f, 35.0f, "%",  0));
         addParam(mpc::floatParam ("mix",        "Mix",          0.0f, 100.0f, 100.0f,"%",  0));
@@ -274,14 +275,14 @@ public:
         addParam(mpc::boolParam  ("stomp",      "Stomp",  true));
 
         //           Vol   Dist Filt  Mix   Clip      OpAmp   Tight  Sub  Gate   Batt  Stomp
-        addProgram("Classic Rodent", { 0.0f, 50, 35, 100, kClipSi,   kLm308,  20,  0, kGateOffDb, 100, 1});
-        addProgram("Turbo Crunch",   { 0.0f, 45, 25, 100, kClipLed,  kLm308,  60,  0, kGateOffDb, 100, 1});
-        addProgram("Dirty Germ",     { 0.0f, 70, 45, 100, kClipGe,   kLm308,  20,  0, kGateOffDb, 100, 1});
+        addProgram("Classic Rodent", {-7.5f, 50, 35, 100, kClipSi,   kLm308,  20,  0, kGateOffDb, 100, 1});
+        addProgram("Turbo Crunch",   {-3.5f, 45, 25, 100, kClipLed,  kLm308,  60,  0, kGateOffDb, 100, 1});
+        addProgram("Dirty Germ",     {-9.5f, 70, 45, 100, kClipGe,   kLm308,  20,  0, kGateOffDb, 100, 1});
         addProgram("Lifted Fuzz",    {-6.0f, 85, 50, 100, kClipLift, kLm308,  40,  0, -60.0f,     100, 1});
         addProgram("Parallel Drums", { 0.0f, 75, 30,  40, kClipSi,   kLm308, 150,  0, kGateOffDb, 100, 1});
-        addProgram("808 Grit",       { 0.0f, 60, 40, 100, kClipLed,  kLm308, 200, 70, kGateOffDb, 100, 1});
-        addProgram("Dying Battery",  { 0.0f, 80, 40, 100, kClipSi,   kLm308,  20,  0, -55.0f,      15, 1});
-        addProgram("Glass TL071",    { 0.0f, 55, 20, 100, kClipSi,   kTl071,  20,  0, kGateOffDb, 100, 1});
+        addProgram("808 Grit",       {-2.5f, 60, 40, 100, kClipLed,  kLm308, 200, 70, kGateOffDb, 100, 1});
+        addProgram("Dying Battery",  {-7.5f, 80, 40, 100, kClipSi,   kLm308,  20,  0, -55.0f,      15, 1});
+        addProgram("Glass TL071",    {-8.0f, 55, 20, 100, kClipSi,   kTl071,  20,  0, kGateOffDb, 100, 1});
     }
 
     void prepare(double sampleRate, int maxBlockSize) override

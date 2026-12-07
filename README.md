@@ -113,6 +113,7 @@ both under the SIL Open Font License 1.1. The skin is drawn from code by `tools/
 
 ## Changes
 
+- **1.1.1** (2026-12-06): level-matched against bypass (trims only: the clipper output is a fixed height, so default Volume is now -7.5 dB and the programs carry their own Volume); not installed.
 - **1.1.0** New skin in the GreasyCratez pedal format: the pedal drawn upright (DISTORTION, FILTER, VOLUME across the
   top, the TIGHT / MIX / SUB BLEND mods under them, the footswitch at the bottom) beside the board inside it (diode
   socket, chip socket, GATE and BATTERY trimmers). Q-Links in vertical columns. Parameters, programs and saved
