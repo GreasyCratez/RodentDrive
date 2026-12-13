@@ -37,6 +37,7 @@
 // No transcendental functions run per sample.
 
 #include "mpc_plugin.h"
+#include "gc_preset_report.h"   // the MPC's knobs follow a preset pick
 #include "dsp/math.h"
 
 #include <cmath>
@@ -498,7 +499,7 @@ private:
         info.name           = "Rodent Drive";
         info.vendor         = "GreasyCratez";   // must match plugin.json "manufacturer"
         info.uniqueId       = MPC_FOURCC(kUid[0], kUid[1], kUid[2], kUid[3]);   // must match plugin.json "uid"
-        info.version        = 1100;
+        info.version        = 11020;
         info.isInstrument   = false;
         info.numInputs      = 2;
         info.numOutputs     = 2;
@@ -523,4 +524,4 @@ private:
     float    sampleRate_ = 44100.0f;
 };
 
-MPC_PLUGIN_ENTRY(RodentDrive)
+GC_PLUGIN_ENTRY(RodentDrive)

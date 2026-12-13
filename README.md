@@ -116,6 +116,7 @@ both under the SIL Open Font License 1.1. The skin is drawn from code by `tools/
 
 ## Changes
 
+- **1.1.2** (2026-12-12): picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 - **1.1.1** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (the clipper output is a fixed height, so default Volume is now -7.5 dB and the programs carry their own Volume).
 - **1.1.0** New skin in the GreasyCratez pedal format: the pedal drawn upright (DISTORTION, FILTER, VOLUME across the
   top, the TIGHT / MIX / SUB BLEND mods under them, the footswitch at the bottom) beside the board inside it (diode
