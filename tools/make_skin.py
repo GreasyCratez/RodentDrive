@@ -426,14 +426,38 @@ def side_jack(im, x, y, left):
     d.line([(x0 + 3, y - 18), (x0 + 3, y + 18)], fill=(220, 220, 226, 255), width=2)
 
 
-def crate_icon(d, cx, cy, s, col):
-    """The GreasyCratez mark: a record crate, a record peeking out of it."""
-    d.ellipse([cx - 9 * s, cy - 21 * s, cx + 9 * s, cy - 3 * s], outline=rgba(col), width=max(1, int(1.6 * s)))
-    d.ellipse([cx - 2.5 * s, cy - 14.5 * s, cx + 2.5 * s, cy - 9.5 * s], fill=rgba(col))
-    d.rounded_rectangle([cx - 15 * s, cy - 8 * s, cx + 15 * s, cy + 14 * s], radius=2 * s, fill=rgba(BODY_LO), outline=rgba(col),
-                        width=max(1, int(1.8 * s)))
-    d.line([(cx - 15 * s, cy + 3 * s), (cx + 15 * s, cy + 3 * s)], fill=rgba(col), width=max(1, int(1.4 * s)))
-    d.rounded_rectangle([cx - 5 * s, cy - 4 * s, cx + 5 * s, cy], radius=s, outline=rgba(col), width=max(1, int(1.2 * s)))
+_GREASY = None
+
+
+def greasy_alpha(w=None, h=None):
+    """The Greasy.wtf logo (dripping Greasy script and the .wtf crate) as an L mask, w pixels wide or h tall. It comes
+    from greasy_wtf.png beside this file, so the panel shows through the crate's lattice."""
+    global _GREASY
+    if _GREASY is None:
+        _GREASY = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "greasy_wtf.png")).convert("L")
+    if h is None:
+        h = w * _GREASY.height / _GREASY.width
+    h = max(1, int(round(h)))
+    w = max(1, int(round(_GREASY.width * h / _GREASY.height)))
+    return _GREASY.resize((w, h), Image.LANCZOS)
+
+
+def greasy_mark(im, x, y, h, col, a=255, anchor="lt"):
+    """Our mark, the Greasy.wtf logo, h pixels tall in one ink col, laid on im (RGB or RGBA). anchor is two letters,
+    l/m/r then t/m/b, for the point x, y. Returns the box it took (x0, y0, w, h)."""
+    m = greasy_alpha(h=h)
+    w, h = m.size
+    if a < 255:
+        m = m.point(lambda v: v * a // 255)
+    x0 = int(round(x - {"l": 0, "m": w / 2, "r": w}[anchor[0]]))
+    y0 = int(round(y - {"t": 0, "m": h / 2, "b": h}[anchor[1]]))
+    if im.mode == "RGBA":
+        lay = Image.new("RGBA", (w, h), tuple(col[:3]) + (0,))
+        lay.putalpha(m)
+        im.alpha_composite(lay, (x0, y0))
+    else:
+        im.paste(tuple(col[:3]), (x0, y0, x0 + w, y0 + h), m)
+    return x0, y0, w, h
 
 
 def draw_logo(im, cx, cy):
@@ -488,9 +512,8 @@ def draw_face(im):
     d = ImageDraw.Draw(ink)
     # the signature (bottom left) and the small print (bottom right)
     lx = cx_of(FACE_X, 0)
-    crate_icon(d, lx - 62, FS_Y + 2, 1.0, BONE_SOFT)
-    d.text((lx - 40, FS_Y - 22), "GreasyCratez", font=font(FONT_MARKER, 26), fill=rgba(BONE))
-    tracked(d, (lx + 14, FS_Y + 24), "CRATE-DUG FILTH", font(FONT_SEMI, 11), rgba(BONE_SOFT), track=2)
+    greasy_mark(ink, lx - 76, FS_Y - 8, 32, BONE, anchor="lm")
+    tracked(d, (lx - 74, FS_Y + 21), "CRATE-DUG FILTH", font(FONT_SEMI, 11), rgba(BONE_SOFT), track=2, anchor="lm")
     rx = cx_of(FACE_X, 2)
     tracked(d, (rx, FS_Y - 8), "TRUE BYPASS", font(FONT_SEMI, 12), rgba(BONE_SOFT), track=3)
     tracked(d, (rx, FS_Y + 12), "9V  DC", font(FONT_SEMI, 12), rgba(BONE_SOFT), track=3)
