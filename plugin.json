@@ -1,7 +1,7 @@
 {
   "name": "Rodent Drive",
   "manufacturer": "GreasyCratez",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "format": "vst2",
   "kind": "effect",
   "uid": "GasR",
@@ -39,7 +39,7 @@
   ],
   "file32": "VST/rodent-drive-arm32.so",
   "file64": "VST/rodent-drive-arm64.so",
-  "description": "Rodent Drive: a RAT-style op-amp distortion pedal with swappable diodes and op-amps, Mix, Tight, Sub Blend, Gate and Battery sag.",
+  "description": "Rodent Drive: an op-amp distortion pedal with swappable diodes and op-amps, Mix, Tight, Sub Blend, Gate and Battery sag.",
   "author": "GreasyCratez",
   "url": "",
   "license": "MIT"

@@ -108,14 +108,15 @@ All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).
 
 MIT ([LICENSE](LICENSE)). The code is original and uses no third-party DSP code.
 
-The skin's lettering is Barlow Semi Condensed, by the Barlow Project Authors ([tools/fonts/OFL-Barlow.txt](tools/fonts/OFL-Barlow.txt)),
+The logo and deck headings are Archivo Black, by the Archivo Project Authors ([tools/fonts/OFL-ArchivoBlack.txt](tools/fonts/OFL-ArchivoBlack.txt)). The small lettering is Barlow Semi Condensed, by the Barlow Project Authors ([tools/fonts/OFL-Barlow.txt](tools/fonts/OFL-Barlow.txt)),
 and the marker lettering Sedgwick Ave, by the Sedgwick Ave Project Authors ([tools/fonts/OFL.txt](tools/fonts/OFL.txt)),
-both under the SIL Open Font License 1.1. The skin is drawn from code by `tools/make_skin.py`.
+all under the SIL Open Font License 1.1. The skin is drawn from code by `tools/make_skin.py`.
 
 "RAT" is a trademark of its owner.
 
 ## Changes
 
+- **1.2.0** (2026-12-14): new 3D skin. The PEDAL page is a rendered black stompbox (three knurled knobs whose white pointers turn, a red LED that lights while engaged, a chrome footswitch you can tap) beside a control deck that holds the Q-Link columns; the GUTS page is unchanged. New heavy logo and label font (Archivo Black). Sound, parameters and Q-Links unchanged.
 - **1.1.2** (2026-12-12): picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 - **1.1.1** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (the clipper output is a fixed height, so default Volume is now -7.5 dB and the programs carry their own Volume).
 - **1.1.0** New skin in the GreasyCratez pedal format: the pedal drawn upright (DISTORTION, FILTER, VOLUME across the

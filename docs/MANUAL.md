@@ -71,13 +71,14 @@ The distortion stages (2 to 4) run at two times the sample rate.
 
 ![PEDAL page](skin-preview/Rodent%20Drive%20-%20PEDAL.png)
 
-Rodent Drive has one screen with two halves. The left half is the face of the pedal, drawn upright as it sits on the
-floor. The right half is the circuit board inside the pedal (section 4). The **PEDAL** function key puts the Q-Links on
-the face; the **GUTS** function key puts them on the board.
+Rodent Drive has one screen with two halves. The left half is the pedal, shown as a 3D box: the Distortion, Filter and
+Volume knobs across the top (their white pointers turn as you play with them), the RODENT logo, the red LED and the
+chrome footswitch (tap it to switch the effect on or off). The right half is a control deck (this page) or the circuit
+board inside the pedal (section 4). The **PEDAL** function key puts the Q-Links on the deck; the **GUTS** function key
+puts them on the board.
 
-The three classic knobs are across the top: Distortion, Filter and Volume. The GreasyCratez mods are the smaller knobs
-under them: Tight, Mix and Sub Blend. The footswitch (Stomp) and its LED are at the bottom. The LED is red when the
-effect is on.
+The deck repeats the three classic knobs and adds the GreasyCratez mods, which are not on the pedal: Tight, Mix and Sub
+Blend. The ENGAGE switch is the footswitch (Stomp). The LED on the pedal is red when the effect is on.
 
 | Control | Range | Default | Function |
 |---|---|---|---|
