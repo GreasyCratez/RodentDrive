@@ -1,6 +1,6 @@
 # Rodent Drive: manual
 
-Rodent Drive is a RAT-style op-amp distortion effect for Akai MPC standalone hardware, by GreasyCratez.
+Rodent Drive is an op-amp distortion effect for Akai MPC standalone hardware, by GreasyCratez.
 This manual is for version 1.1.0.
 
 Not affiliated with or endorsed by the makers of the original hardware.
