@@ -115,6 +115,7 @@ all under the SIL Open Font License 1.1. The skin is drawn from code by `tools/m
 
 ## Changes
 
+- **1.2.1** (2027-01-01): the pedal, the control deck and the GUTS board now lie on a butcher-block desk. Skin only: sound, parameters and Q-Links unchanged.
 - **1.2.0** (2026-12-14): new 3D skin. The PEDAL page is a rendered black stompbox (three knurled knobs whose white pointers turn, a red LED that lights while engaged, a chrome footswitch you can tap) beside a control deck that holds the Q-Link columns; the GUTS page is unchanged. New heavy logo and label font (Archivo Black). Sound, parameters and Q-Links unchanged.
 - **1.1.2** (2026-12-12): picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 - **1.1.1** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (the clipper output is a fixed height, so default Volume is now -7.5 dB and the programs carry their own Volume).

@@ -72,7 +72,19 @@ W, HT = 1280, 628
 SS = 4
 
 # Geometry: two enclosures side by side, three 204 px strips each (the family plan)
-FACE_X, GUTS_X, PANEL_W, STRIP = 10, 658, 612, 204
+FACE_X, PANEL_W, STRIP = 10, 612, 204     # the old upright face (only its Q-Link column list is still used)
+MARGIN, GAP = 26, 22                      # wood round the board and the deck; wood between the pedal and the board
+
+
+def _pedal_right():
+    """The pedal's right-most solid pixel on the screen (its side jack), read off the plate."""
+    a = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "chassis", "pedal.png")).convert("RGBA").getchannel("A")
+    return a.point(lambda v: 255 if v > 200 else 0).getbbox()[2] - 1
+
+
+GUTS_X, GUTS_Y = _pedal_right() + GAP, MARGIN
+GUTS_W, GUTS_H = 1280 - MARGIN - GUTS_X, 628 - 2 * MARGIN
+GSTRIP = GUTS_W // 3
 KNOB, K1Y = 88, 74              # the three classic knobs
 MOD, K2Y = 70, 226              # the GreasyCratez mod knobs
 TRIM = 80                       # GUTS trimmers
@@ -80,17 +92,18 @@ NAME_DY, PILL_DY, VAL_H = 10, 22, 22
 LED, LED_Y = 30, 488
 FS, FS_Y = 84, 558
 JACK_Y = 470                    # the side jacks, below the logo and clear of the gutter title
-GATE_Y, BATT_Y = 88, 262
+GATE_Y, BATT_Y = 98, 264
 CARD_W = 176
-CLIP_Y0, CLIP_H, CLIP_PITCH = 50, 118, 138
-CHIP_Y0, CHIP_H, CHIP_PITCH = 50, 160, 180
+CLIP_Y0, CLIP_H, CLIP_PITCH = 62, 118, 134
+CHIP_Y0, CHIP_H, CHIP_PITCH = 62, 160, 178
 
 CLIP_PARTS = [("Si", "crisp", "classic"), ("LED", "open", "dynamic"), ("Ge", "warm", "soft, fuzzy"), ("LIFT", "raw", "no diodes")]
 CHIP_PARTS = [("LM308N", "gritty", "the classic"), ("OP07CP", "smooth", "darker"), ("TL071CP", "glassy", "bright, fast")]
 
 
 def cx_of(panel_x, col):
-    return panel_x + STRIP // 2 + STRIP * col
+    strip = GSTRIP if panel_x == GUTS_X else STRIP
+    return panel_x + strip // 2 + strip * col
 
 
 def font(path, size):
@@ -403,10 +416,11 @@ def chip_card(k, on, w=CARD_W, h=CHIP_H):
 # ------------------------------------------------------------------------------------------------------------------
 # Backgrounds
 # ------------------------------------------------------------------------------------------------------------------
-def enclosure(im, x0, y0, w, h, top, bot, outline, radius=30):
+def enclosure(im, x0, y0, w, h, top, bot, outline, radius=30, shadow=True):
     sh = layer(im.size)
     ImageDraw.Draw(sh).rounded_rectangle([x0 + 3, y0 + 6, x0 + w + 3, y0 + h + 6], radius=radius, fill=(0, 0, 0, 150))
-    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(7)))
+    if shadow:
+        im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(7)))
     body = linear(w, h, top, bot, 90).convert("RGBA")
     m = Image.new("L", (w, h), 0)
     ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, fill=255)
@@ -540,39 +554,40 @@ def trace(d, pts, width=4, alpha=150):
 
 
 def draw_guts(im, active):
-    enclosure(im, GUTS_X, 8, PANEL_W, HT - 16, PCB_TOP, PCB_BOT, PCB_EDGE, radius=16)
+    enclosure(im, GUTS_X, GUTS_Y, GUTS_W, GUTS_H, PCB_TOP, PCB_BOT, PCB_EDGE, radius=16, shadow=False)
     ink = layer()
     d = ImageDraw.Draw(ink)
-    # title in the gutter between the two panels (reads bottom to top)
+    # the title down the board's left edge (reads bottom to top)
     title = rotated_text("INSIDE  +  GUTS", font(FONT_SEMI, 17), rgba(BONE if active else (150, 150, 150)), track=4)
-    ink.alpha_composite(title, ((FACE_X + PANEL_W + GUTS_X) // 2 - title.width // 2, HT // 2 - title.height // 2))
+    ink.alpha_composite(title, (GUTS_X + 13 - title.width // 2, HT // 2 - title.height // 2))
     d = ImageDraw.Draw(ink)
     # mounting holes
-    for x, y in ((GUTS_X + 22, 30), (GUTS_X + PANEL_W - 22, 30), (GUTS_X + 22, HT - 30), (GUTS_X + PANEL_W - 22, HT - 30)):
+    for x, y in ((GUTS_X + 20, GUTS_Y + 18), (GUTS_X + GUTS_W - 20, GUTS_Y + 18), (GUTS_X + 20, HT - GUTS_Y - 18),
+                 (GUTS_X + GUTS_W - 20, HT - GUTS_Y - 18)):
         d.ellipse([x - 9, y - 9, x + 9, y + 9], fill=rgba(COPPER, 220))
         d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=rgba(BG_DARK))
     # a few quiet traces between the sockets, in the gaps between the strips
     for c in (1, 2):
-        x = GUTS_X + STRIP * c
-        trace(d, [(x - 4, 70), (x - 4, 150), (x + 4, 160), (x + 4, 300)])
+        x = GUTS_X + GSTRIP * c
+        trace(d, [(x - 4, 82), (x - 4, 160), (x + 4, 170), (x + 4, 300)])
         trace(d, [(x + 2, 360), (x + 2, 470), (x - 6, 480), (x - 6, 560)])
     # silkscreen headers
     silk = font(FONT_SEMI, 15)
-    tracked(d, (cx_of(GUTS_X, 0), 30), "D1  D2   CLIP", silk, rgba(SILK), track=2.5)
-    tracked(d, (cx_of(GUTS_X, 1), 30), "U1   OP-AMP", silk, rgba(SILK), track=2.5)
+    tracked(d, (cx_of(GUTS_X, 0), 44), "D1  D2   CLIP", silk, rgba(SILK), track=2.5)
+    tracked(d, (cx_of(GUTS_X, 1), 44), "U1   OP-AMP", silk, rgba(SILK), track=2.5)
     rx = cx_of(GUTS_X, 2)
     for y, n in ((GATE_Y, "GATE"), (BATT_Y, "BATTERY")):
         tracked(d, (rx, y + TRIM // 2 + NAME_DY), n, font(FONT_SEMI, 18), rgba(SILK), track=2.5)
     tracked(d, (rx, GATE_Y - TRIM // 2 - 14), "R4  TRIM", font(FONT_SEMI, 12), rgba(SILK, 170), track=2)
     tracked(d, (rx, BATT_Y - TRIM // 2 - 12), "SAG", font(FONT_SEMI, 12), rgba(SILK, 170), track=2)
     # the battery the BATTERY trimmer drains, and the board's legend
-    draw_battery(d, rx - 64, 390, 136, 70)
-    tracked(d, (rx, 474), "BATT  (SAG)", font(FONT_SEMI, 12), rgba(SILK, 190), track=2)
-    d.text((rx - 70, 356), "let it die", font=font(FONT_MARKER, 20), fill=rgba(BONE))
-    tracked(d, (rx, 528), "RODENT DRIVE", font(FONT_SEMI, 15), rgba(SILK), track=2)
-    tracked(d, (rx, 548), "REV GC-1  + MODS", font(FONT_SEMI, 12), rgba(SILK, 190), track=2)
+    draw_battery(d, rx - 64, 398, 136, 70)
+    tracked(d, (rx, 482), "BATT  (SAG)", font(FONT_SEMI, 12), rgba(SILK, 190), track=2)
+    d.text((rx - 70, 364), "let it die", font=font(FONT_MARKER, 20), fill=rgba(BONE))
+    tracked(d, (rx, 516), "RODENT DRIVE", font(FONT_SEMI, 15), rgba(SILK), track=2)
+    tracked(d, (rx, 535), "REV GC-1  + MODS", font(FONT_SEMI, 12), rgba(SILK, 190), track=2)
     # the warranty sticker
-    sx, sy = rx - 58, 568
+    sx, sy = rx - 58, 549
     d.rounded_rectangle([sx, sy, sx + 116, sy + 34], radius=4, fill=(236, 232, 224, 255), outline=rgba(RED), width=2)
     tracked(d, (sx + 58, sy + 11), "WARRANTY", font(FONT_SEMI, 10), rgba(RED_DEEP), track=1.5)
     tracked(d, (sx + 58, sy + 24), "VOID IF BENT", font(FONT_SEMI, 13), rgba(RED), track=1.5)
@@ -714,7 +729,7 @@ def boxes(widgets):
     return out
 
 
-def column_qrects(panel_x, cols, widgets, gap=10):
+def column_qrects(panel_x, cols, widgets, gap=10, width=196):
     """One tall frame per column: the strip's width, fitted top and bottom around that column's controls."""
     bx = boxes(widgets)
     rects = []
@@ -722,12 +737,12 @@ def column_qrects(panel_x, cols, widgets, gap=10):
         ys = [(y, y + h) for (p, k, x, y, w, h) in bx if p in params]
         top, bot = min(a for a, _ in ys) - gap, max(b for _, b in ys) + gap
         cx = cx_of(panel_x, c)
-        rects.append("%d %d %d %d" % (cx - 98, max(0, top), 196, min(HT, bot) - max(0, top)))
+        rects.append("%d %d %d %d" % (cx - width // 2, max(0, top), width, min(HT, bot) - max(0, top)))
     return rects
 
 
 FACE_QRECTS = column_qrects(FACE_X, FACE_COLS, face_widgets())
-GUTS_QRECTS = column_qrects(GUTS_X, GUTS_COLS, guts_widgets())
+GUTS_QRECTS = column_qrects(GUTS_X, GUTS_COLS, guts_widgets(), width=CARD_W + 16)
 
 
 def build_tui(cell_defs):
@@ -782,7 +797,7 @@ def check_layout():
     missing = [p for p in PARAMS if p not in seen]
     if missing:
         errors.append("not on a Q-Link: %s" % ", ".join(missing))
-    bx = boxes(screen_widgets())
+    bx = boxes(guts_widgets())
     for (p, k, x, y, w, h) in bx:
         if x < 0 or y < 0 or x + w > W or y + h > HT:
             errors.append("%s (%s) is off the page" % (p, k))
@@ -791,7 +806,7 @@ def check_layout():
             a, b = bx[i], bx[j]
             if a[2] < b[2] + b[4] and b[2] < a[2] + a[4] and a[3] < b[3] + b[5] and b[3] < a[3] + a[5]:
                 errors.append("%s (%s) overlaps %s (%s)" % (a[0], a[1], b[0], b[1]))
-    for name, rects, cols in (("PEDAL", FACE_QRECTS, FACE_COLS), ("GUTS", GUTS_QRECTS, GUTS_COLS)):
+    for name, rects, cols in (("GUTS", GUTS_QRECTS, GUTS_COLS),):
         for rect, col in zip(rects, cols):
             rx, ry, rw, rh = map(int, rect.split())
             for (p, k, x, y, w, h) in bx:

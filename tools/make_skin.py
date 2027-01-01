@@ -2,7 +2,7 @@
 """Rodent Drive skin: writes Plugin Skins (TUI.json, Q-Links.json, every PNG) from code, plus screen previews.
 
 1.2.0: the pedal as a 3D object (handbook references/pedal-3d-process.md, the route of Junkz and Howlz). tools/chassis/
-pedal.png is a path-traced colour plate of our own model (tools/render_pedal.py, Blender; the print is
+pedal.png is a path-traced plate of our own model (tools/render_pedal.py, Blender; the print is
 tools/face_paint.py): a black enamel box, three knurled knobs, a red status LED, a chrome footswitch, the Greasy.wtf
 mark. The plate and anchors.json are checked in, so this script needs only Pillow and numpy. Live on the pedal: the
 three knob pointers (film strips drawn in the plate's own perspective), the LED (lit while engaged), the footswitch.
@@ -529,10 +529,10 @@ def fs_box():
 # ------------------------------------------------------------------------------------------------------------------
 # The control deck
 # ------------------------------------------------------------------------------------------------------------------
-PX, PY, PW, PH = R.GUTS_X, 8, R.PANEL_W, HT - 16
-COL_X0, COL_PITCH = PX + 10, 196
+PX, PY, PW, PH = R.GUTS_X, R.GUTS_Y, R.GUTS_W, R.GUTS_H     # the deck beside the pedal, wood all round
+COL_X0, COL_PITCH = PX + 10, (PW - 14) // 3
 CELL_W, QPAD = 164, 6
-ROWS, CELL_H, DKNOB = (100, 250, 400), 140, 72
+ROWS, CELL_H, DKNOB = (116, 258, 400), 140, 72
 NAME_Y, VAL_Y = 92, 106
 VAL_W, VAL_H = 132, 24
 DECK_COLS = R.FACE_COLS                     # [Distortion, Tight], [Filter, Mix, Stomp], [Volume, Sub Blend]
@@ -594,16 +594,29 @@ DECK_NOTE = {0: ("TIGHT, MIX and SUB", "BLEND are ours: they", "are not on the p
              2: ("Press GUTS to swap", "the clipping diodes", "and the op-amp chip.")}
 
 
+def desk():
+    """Behind everything: the butcher-block desk, lit like the pedal (render_pedal.py --desk), and the pedal on it."""
+    im = Image.open(os.path.join(CHASSIS, "desk.png")).convert("RGBA")
+    plate = Image.open(os.path.join(CHASSIS, "pedal.png")).convert("RGBA")
+    if im.size != (W, HT) or plate.size != (W, HT):
+        raise ValueError("tools/chassis/desk.png and pedal.png must be %dx%d" % (W, HT))
+    im.alpha_composite(plate)
+    return im
+
+
+def lay_shadow(im, a, x, y):
+    """A sheet lying on the desk: a tight contact shadow and a wider soft one, thrown right and down like the pedal's."""
+    for dx, dy, blur, alpha in ((2, 3, 2.5, 150), (7, 10, 13, 115)):
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        sh.paste((18, 10, 4, alpha), (x + dx, y + dy), a)
+        im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(blur)))
+
+
 def deck_page():
     """The PEDAL tab: the rendered pedal on the left, the deck on the right."""
-    plate = Image.open(os.path.join(CHASSIS, "pedal.png")).convert("RGBA")
-    if plate.size != (W, HT):
-        raise ValueError("tools/chassis/pedal.png must be %dx%d" % (W, HT))
-    im = plate.copy()
+    im = desk()
     panel = deck_panel(PW, PH)
-    sh = Image.new("RGBA", (W, HT), (0, 0, 0, 0))
-    sh.paste((0, 0, 0, 190), (PX - 5, PY + 7), panel.getchannel("A"))
-    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(9)))
+    lay_shadow(im, panel.getchannel("A"), PX, PY)
     im.alpha_composite(panel, (PX, PY))
     sc = screw(14)
     for sx, sy in ((PX + 20, PY + 20), (PX + PW - 20, PY + 20), (PX + 20, PY + PH - 20), (PX + PW - 20, PY + PH - 20)):
@@ -616,22 +629,25 @@ def deck_page():
         else:
             name_y = wd["y"] + NAME_Y
         p.text((wd["x"] + CELL_W / 2, name_y), NAMES[wd["param"]], 16, SILVER, track=1.6, path=FONT_ARCHIVO)
-    p.text((COL_X0 + 16, 44), "THE PEDAL", 26, SILVER, track=2.0, anchor="lm", path=FONT_ARCHIVO)
-    p.text((COL_X0 + 3 * COL_PITCH - 14, 46), "Q-LINK COLUMNS", 15, SILVER_DIM, track=1.8, anchor="rm", path=FONT_SEMI)
-    p.line([(COL_X0 + 8, 64), (COL_X0 + 3 * COL_PITCH - 14, 64)], width=1.2, fill=SILVER_DIM)
+    p.text((COL_X0 + 16, PY + 38), "THE PEDAL", 26, SILVER, track=2.0, anchor="lm", path=FONT_ARCHIVO)
+    p.text((COL_X0 + 3 * COL_PITCH - 14, PY + 40), "Q-LINK COLUMNS", 15, SILVER_DIM, track=1.8, anchor="rm", path=FONT_SEMI)
+    p.line([(COL_X0 + 8, PY + 56), (COL_X0 + 3 * COL_PITCH - 14, PY + 56)], width=1.2, fill=SILVER_DIM)
     for c, t in enumerate(COL_TITLES):
-        p.text((col_x(c) + CELL_W / 2, 80), t, 15, RED, track=1.8, path=FONT_SEMI)
+        p.text((col_x(c) + CELL_W / 2, PY + 68), t, 15, RED, track=1.8, path=FONT_SEMI)
     for c, lines in DECK_NOTE.items():
         for i, t in enumerate(lines):
-            p.text((col_x(c) + CELL_W / 2, 458 + i * 22), t, 15, SILVER_DIM, track=0.9, path=FONT_SEMI)
-    p.text((COL_X0 + 16, 596), "GREASYCRATEZ", 15, SILVER_DIM, track=2.6, anchor="lm", path=FONT_SEMI)
+            p.text((col_x(c) + CELL_W / 2, ROWS[2] + 56 + i * 22), t, 15, SILVER_DIM, track=0.9, path=FONT_SEMI)
+    p.text((COL_X0 + 16, PY + PH - 30), "GREASYCRATEZ", 15, SILVER_DIM, track=2.6, anchor="lm", path=FONT_SEMI)
     im.alpha_composite(p.flat())
     return im
 
 
 def guts_page():
     """The GUTS tab: the same pedal, the board inside it on the right (skin_parts draws the board)."""
-    im = Image.open(os.path.join(CHASSIS, "pedal.png")).convert("RGBA")
+    im = desk()
+    m = Image.new("L", (PW, PH), 0)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, PW - 1, PH - 1], radius=16, fill=255)
+    lay_shadow(im, m, PX, PY)
     R.draw_guts(im, True)
     pill = Image.new("RGBA", (96 * R.SS, R.VAL_H * R.SS), (0, 0, 0, 0))
     ImageDraw.Draw(pill).rounded_rectangle([0, 0, 96 * R.SS - 1, R.VAL_H * R.SS - 1], radius=R.VAL_H * R.SS // 2, fill=(0, 0, 0, 120))
@@ -697,7 +713,7 @@ def children_for(widgets, cell_defs):
 
 def build_tui():
     cell_defs = {}
-    bgc = "ff101012"
+    bgc = "ff5e4330"
     deck_ch = children_for(face_widgets() + deck_widgets(), cell_defs)
     guts_ch = children_for(face_widgets(), cell_defs)
     for wd in R.guts_widgets():
